@@ -854,6 +854,94 @@ footer .crane polygon{stroke:none}
 @keyframes flap{0%,100%{transform:scaleY(1)}50%{transform:scaleY(-.45)}}
 footer .crane svg{opacity:.8;filter:none}
 @media (prefers-reduced-motion:reduce){.paper-bits{display:none}}
+
+/* ===== GIÁNG SINH (tự bật 1/12 – 6/1) ===== */
+.xmas-only{display:none}
+body.xmas .xmas-only{display:revert}
+body.xmas .xmas-hide{display:none}
+.logo-wrap{position:relative;display:inline-block;line-height:0}
+.santa-hat{width:100%;height:auto;display:block;filter:drop-shadow(0 2px 2px rgba(58,40,22,.3))}
+.logo-wrap .xmas-only{position:absolute;top:-17px;left:-4px;width:38px;transform:rotate(-18deg);z-index:2;pointer-events:none}
+body.xmas .logo-wrap .xmas-only{display:block}
+.arrow-sign{position:relative;overflow:visible}
+.sign-wrap{position:relative}
+.sign-hat{position:absolute;top:-18px;right:-12px;width:68px;transform:rotate(20deg);z-index:2}
+body.xmas .sign-hat{display:block}
+.tv-panel{position:relative}
+.tv-hat{position:absolute;top:-24px;left:50%;width:46px;transform:translateX(-30%) rotate(14deg)}
+body.xmas .tv-hat{display:block}
+/* dây đèn */
+.xmas-lights{height:30px;position:relative;overflow:hidden;background:linear-gradient(transparent 9px,transparent 9px)}
+body.xmas .xmas-lights{display:flex;justify-content:space-around;align-items:flex-start;padding:0 10px}
+.xmas-lights::before{content:"";position:absolute;left:0;right:0;top:4px;height:12px;border-bottom:2px solid #3a5a2a;border-radius:0 0 50% 50%/0 0 100% 100%;opacity:.8}
+.bulb{position:relative;width:10px;height:15px;margin-top:9px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;animation:glow 1.6s ease-in-out infinite}
+.bulb::before{content:"";position:absolute;top:-4px;left:2px;width:6px;height:5px;background:#3a2816;border-radius:2px}
+.bulb:nth-child(4n+1){background:#e2452c;color:#e2452c}.bulb:nth-child(4n+2){background:#f2c14e;color:#f2c14e;animation-delay:.4s}
+.bulb:nth-child(4n+3){background:#3f9a4a;color:#3f9a4a;animation-delay:.8s}.bulb:nth-child(4n){background:#4a8fd6;color:#4a8fd6;animation-delay:1.2s}
+@keyframes glow{0%,100%{opacity:.45;box-shadow:none}50%{opacity:1;box-shadow:0 0 10px 2px currentColor}}
+/* tuyết */
+.snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+body.xmas .snow{display:block}
+.flake{position:absolute;top:-20px;color:#fff;text-shadow:0 0 3px rgba(58,40,22,.35);animation:snowfall linear infinite;opacity:.9}
+@keyframes snowfall{to{transform:translate(var(--dx),var(--h)) rotate(360deg)}}
+/* nhành nhựa ruồi */
+.holly{position:absolute;top:150px;width:70px;height:56px;z-index:1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 56'%3E%3Cpath d='M30 30 C18 18 6 22 2 10 C10 14 14 8 20 12 C22 4 30 6 34 2 C34 12 40 16 36 26Z' fill='%232f6b3a'/%3E%3Cpath d='M38 30 C50 18 62 22 68 10 C60 14 56 8 50 12 C48 4 40 6 36 2 C36 12 30 16 34 26Z' fill='%23407f45'/%3E%3Ccircle cx='31' cy='34' r='6' fill='%23c8342a'/%3E%3Ccircle cx='41' cy='35' r='6' fill='%23b2281f'/%3E%3Ccircle cx='36' cy='42' r='6' fill='%23d8432e'/%3E%3C/svg%3E") no-repeat center/contain}
+body.xmas .holly{display:block}
+.holly.hl{left:12px;transform:rotate(-12deg)}.holly.hr{right:12px;transform:scaleX(-1) rotate(-12deg)}
+@media (max-width:760px){.holly{width:44px;height:36px;top:120px}.sign-hat{width:48px;top:-26px;right:-8px}.tv-hat{width:32px;top:-17px}.logo-wrap .xmas-only{width:30px;top:-13px}}
+@media (prefers-reduced-motion:reduce){.snow{display:none!important}.bulb{animation:none;opacity:1}}
+
+/* ===== GIÁNG SINH – chi tiết thêm ===== */
+.xmas-sec{padding:56px 0}
+body.xmas .xmas-sec{display:block}
+.xmas-card{position:relative;display:grid;grid-template-columns:1.15fr 1fr;gap:34px;padding:40px;background:
+ linear-gradient(#fbf3df,#f6ead0);border:2px solid var(--ink);box-shadow:8px 8px 0 rgba(58,40,22,.18);overflow:hidden;
+ outline:10px solid transparent;
+ border-image:repeating-linear-gradient(45deg,#c8342a 0 14px,#fbf3df 14px 28px,#2f6b3a 28px 42px,#fbf3df 42px 56px) 14}
+.xc-ribbon-v{position:absolute;top:0;bottom:0;right:44%;width:22px;background:linear-gradient(90deg,#9e2219,#c8342a 50%,#9e2219);opacity:.9}
+.xc-ribbon-h{position:absolute;left:0;right:0;top:0;height:0}
+.xc-bow{position:absolute;top:-6px;right:calc(44% - 22px);font-size:3.4rem;line-height:1;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}
+.xc-left h2{font-family:"Alfa Slab One",serif;font-weight:400;color:var(--red);font-size:clamp(1.7rem,3.4vw,2.6rem);line-height:1.15;margin:6px 0 12px}
+.xc-left p{font-size:.86rem;color:var(--ink-2)}
+.xc-count{display:flex;gap:14px;margin:18px 0}
+.xc-count div{background:#2f6b3a;color:#fbf3df;padding:10px 16px;border:2px dashed #e9b65a;display:flex;align-items:center;gap:10px}
+.xc-count b{font-family:"Alfa Slab One",serif;font-weight:400;font-size:2rem;color:#f2c14e}
+.xc-count span{font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:.7rem;line-height:1.3}
+.xc-cta{display:flex;gap:10px;flex-wrap:wrap}
+.xc-note{display:block;margin-top:12px;font-family:"Space Mono",monospace;font-size:.74rem;color:var(--muted)}
+.xc-right{position:relative;z-index:1;background:#fffaf0;border:1.5px dashed var(--ink-2);padding:22px}
+.xc-right h3{font-family:"Alfa Slab One",serif;font-weight:400;color:#2f6b3a;font-size:1.2rem;margin-bottom:10px}
+.xc-list{list-style:none;display:grid;gap:12px}
+.xc-list li{display:flex;gap:12px;align-items:flex-start;border-bottom:1px dashed var(--line);padding-bottom:10px}
+.xc-list i{font-style:normal;font-size:1.6rem}
+.xc-list b{display:block;font-family:"Roboto Slab",serif;color:var(--ink)}
+.xc-list span{font-family:"Space Mono",monospace;font-size:.76rem;color:var(--muted)}
+/* thẻ sản phẩm */
+body.xmas .card{border-top:6px solid transparent;border-image:repeating-linear-gradient(90deg,#c8342a 0 12px,#fbf3df 12px 24px,#2f6b3a 24px 36px,#fbf3df 36px 48px) 6 0 0 0 / 6px 0 0 0}
+.xm-corner{position:absolute;top:12px;right:-34px;transform:rotate(38deg);background:#c8342a;color:#fff;font-family:Oswald,sans-serif;font-size:.68rem;letter-spacing:.08em;padding:4px 36px;z-index:2;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+body.xmas .xm-corner{display:block}
+.xm-tip{font-family:"Space Mono",monospace;font-size:.72rem;color:#2f6b3a;background:#e8f0dc;border:1px dashed #2f6b3a;padding:6px 8px;line-height:1.45}
+body.xmas .xm-tip{display:block}
+.xm-combo{position:relative;align-self:flex-start;margin:-44px 0 10px -30px;z-index:2;background:#2f6b3a;color:#fbf3df;font-family:Oswald,sans-serif;letter-spacing:.08em;font-size:.75rem;padding:5px 14px;box-shadow:3px 3px 0 rgba(0,0,0,.2)}
+body.xmas .xm-combo{display:block}
+.combo{position:relative}
+/* xe tuần lộc */
+.sleigh{position:absolute;top:110px;left:0;width:240px;z-index:1;pointer-events:none;animation:sleigh 26s linear infinite;opacity:.85}
+body.xmas .sleigh{display:block}
+.sleigh svg{width:100%;height:auto;transform:scaleX(-1)}
+@keyframes sleigh{0%{transform:translate(110vw,40px) rotate(-4deg)}50%{transform:translate(40vw,-10px) rotate(-2deg)}100%{transform:translate(-300px,30px) rotate(-6deg)}}
+/* giỏ hàng, footer */
+.xm-wrap{font-family:"Space Mono",monospace;font-size:.76rem;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-weight:400}
+body.xmas .xm-wrap{display:flex}
+.xm-wrap input{width:auto}
+.foot-snow{z-index:0}
+.xm-foot{position:relative;z-index:1;text-align:center;font-family:"Alfa Slab One",serif;color:#f2c14e;padding:0 20px 24px;font-size:1rem}
+body.xmas .xm-foot{display:block}
+@media (max-width:860px){.xmas-card{grid-template-columns:1fr;padding:26px 20px}.xc-ribbon-v{right:auto;left:auto;display:none}.xc-bow{right:14px}}
+@media (max-width:760px){.sleigh{width:150px;top:90px}.xc-count b{font-size:1.5rem}}
+header .menu a.menu-xmas{color:var(--red);font-weight:700}
+body.xmas header .menu a.menu-xmas{display:inline-block}
+@media (max-width:760px){body.xmas header .menu a.menu-xmas{display:block}}
 </style>
 </head>
 <body>
@@ -869,10 +957,11 @@ footer .crane svg{opacity:.8;filter:none}
   </div></div>
   <div class="wrap nav">
     <a href="#top" class="logo" aria-label="Funny Fruit – Nguyên Phát Food">
-      <img class="logo-mark" src="images/logo2.png" alt="Logo Funny Fruit">
+      <span class="logo-wrap"><img class="logo-mark" src="images/logo2.png" alt="Logo Funny Fruit"><span class="xmas-only"><svg class="santa-hat" viewBox="0 0 64 50" aria-hidden="true"><path d="M6 38 C14 14 30 4 46 8 C54 10 58 18 60 28 L52 30 C50 22 46 18 40 18 C30 18 22 28 18 40 Z" fill="#c8342a"/><path d="M40 18 C46 18 50 22 52 30 L56 29 C54 20 50 14 44 12 Z" fill="#9e2219"/><rect x="2" y="34" width="34" height="12" rx="6" fill="#fffaf0" stroke="#e6dccb"/><circle cx="58" cy="32" r="6" fill="#fffaf0" stroke="#e6dccb"/></svg></span></span>
       <span>FUNNY FRUIT<small>by Nguyên Phát Food</small></span>
     </a>
     <nav class="menu" id="menu">
+      <a href="#giang-sinh" class="xmas-only menu-xmas">🎄 Quà Noel</a>
       <a href="#san-pham">Sản phẩm</a>
       <a href="#combo">Combo quà</a>
       <a href="#cau-chuyen">Câu chuyện</a>
@@ -893,12 +982,21 @@ footer .crane svg{opacity:.8;filter:none}
 
 <main>
 <!-- HERO -->
+<div class="xmas-only xmas-lights" id="xmasLights" aria-hidden="true"></div>
 <section class="hero" id="hero">
+  <div class="xmas-only snow" id="snow" aria-hidden="true"></div>
+  <div class="xmas-only sleigh" aria-hidden="true"><svg viewBox="0 0 260 70"><g fill="#6a4325">
+<path d="M8 40c6-10 18-12 24-6l6-10 3 2-5 10c6 2 10 8 9 14l-4 0c0-6-6-10-12-9l-3 14h-4l2-13c-6-1-10 2-12 8h-4l3-10z"/><path d="M30 26l-4-10 3-1 3 7 3-9 3 1-4 12z"/>
+<path d="M68 40c6-10 18-12 24-6l6-10 3 2-5 10c6 2 10 8 9 14l-4 0c0-6-6-10-12-9l-3 14h-4l2-13c-6-1-10 2-12 8h-4l3-10z"/><path d="M90 26l-4-10 3-1 3 7 3-9 3 1-4 12z"/>
+<path d="M150 30h70c6 0 10 6 8 14l-4 10h-70z" fill="#b2412a"/><path d="M146 58h90c6 0 8-6 12-6" stroke="#6a4325" stroke-width="3" fill="none"/>
+<circle cx="190" cy="22" r="9" fill="#f3c9a6"/><path d="M180 18c4-12 18-12 22-2z" fill="#c8342a"/><circle cx="204" cy="16" r="3" fill="#fff"/><path d="M176 30c6 8 22 8 28 0v10h-28z" fill="#c8342a"/></g>
+<path d="M112 42q20-10 38-6" stroke="#6a4325" stroke-width="1.5" fill="none"/><path d="M52 42q8-4 16-2" stroke="#6a4325" stroke-width="1.5" fill="none"/></svg></div>
+  <span class="xmas-only holly hl" aria-hidden="true"></span><span class="xmas-only holly hr" aria-hidden="true"></span>
   <div class="paper-bits" data-bits="6" aria-hidden="true"></div>
   <div class="wrap">
     <div class="paper-mast">
       <span>Số đặc biệt · Xuất bản tại Mỏ Cày</span>
-      <span class="pm-mid">✦ Đặc sản xứ dừa Bến Tre ✦</span>
+      <span class="pm-mid"><span class="xmas-hide">✦ Đặc sản xứ dừa Bến Tre ✦</span><span class="xmas-only">🎄 Giáng sinh an lành · Mừng Noel 2026 🎄</span></span>
       <span>Hotline: 0799 878 171</span>
     </div>
     <h1 class="hero-title"><small>Thời báo xứ dừa</small>VỊ DỪA QUÊ NHÀ</h1>
@@ -906,7 +1004,7 @@ footer .crane svg{opacity:.8;filter:none}
     <div class="hero-grid3">
       <aside class="hero-left">
         <span class="attn">Bạn đọc chú ý</span>
-        <div class="arrow-sign"><b>FUNNY</b><b>FRUIT</b><small>by Nguyên Phát Food</small></div>
+        <div class="sign-wrap"><span class="xmas-only sign-hat"><svg class="santa-hat" viewBox="0 0 64 50" aria-hidden="true"><path d="M6 38 C14 14 30 4 46 8 C54 10 58 18 60 28 L52 30 C50 22 46 18 40 18 C30 18 22 28 18 40 Z" fill="#c8342a"/><path d="M40 18 C46 18 50 22 52 30 L56 29 C54 20 50 14 44 12 Z" fill="#9e2219"/><rect x="2" y="34" width="34" height="12" rx="6" fill="#fffaf0" stroke="#e6dccb"/><circle cx="58" cy="32" r="6" fill="#fffaf0" stroke="#e6dccb"/></svg></span><div class="arrow-sign"><b>FUNNY</b><b>FRUIT</b><small>by Nguyên Phát Food</small></div></div>
         <p class="lead">Dừa sấy giòn, kẹo dừa, mứt dừa non, trà mãng cầu và gia vị bếp – làm tại xứ dừa Mỏ Cày, Bến Tre.</p>
         <div class="hero-cta">
           <a href="#san-pham" class="btn btn-lime">Xem sản phẩm</a>
@@ -927,7 +1025,7 @@ footer .crane svg{opacity:.8;filter:none}
             </div>
           </div>
           <div class="tv-panel" aria-hidden="true">
-            <span class="tv-brand">FUNNY<br>FRUIT</span>
+            <span class="tv-brand">FUNNY<br>FRUIT</span><span class="xmas-only tv-hat"><svg class="santa-hat" viewBox="0 0 64 50" aria-hidden="true"><path d="M6 38 C14 14 30 4 46 8 C54 10 58 18 60 28 L52 30 C50 22 46 18 40 18 C30 18 22 28 18 40 Z" fill="#c8342a"/><path d="M40 18 C46 18 50 22 52 30 L56 29 C54 20 50 14 44 12 Z" fill="#9e2219"/><rect x="2" y="34" width="34" height="12" rx="6" fill="#fffaf0" stroke="#e6dccb"/><circle cx="58" cy="32" r="6" fill="#fffaf0" stroke="#e6dccb"/></svg></span>
             <span class="knob big"></span>
             <span class="knob"></span>
             <span class="speaker"></span>
@@ -964,11 +1062,41 @@ footer .crane svg{opacity:.8;filter:none}
   </div>
 </div>
 
+<!-- XMAS -->
+<section class="xmas-only xmas-sec" id="giang-sinh">
+  <div class="wrap">
+    <div class="xmas-card">
+      <div class="xc-ribbon-v" aria-hidden="true"></div><div class="xc-ribbon-h" aria-hidden="true"></div>
+      <div class="xc-bow" aria-hidden="true">🎀</div>
+      <div class="xc-left">
+        <span class="eyebrow">Mùa quà Giáng sinh</span>
+        <h2>Gửi vị dừa quê nhà<br>thay lời chúc Noel</h2>
+        <p>Kẹo dừa, mứt dừa non, trà mãng cầu và dừa sấy giòn – những món quà xứ dừa mộc mạc, đóng hộp chỉn chu, hợp biếu gia đình, bạn bè, đồng nghiệp và đối tác dịp cuối năm.</p>
+        <div class="xc-count">
+          <div><b id="cdNoel">–</b><span>ngày nữa đến<br>Giáng sinh</span></div>
+          <div><b id="cdNY">–</b><span>ngày nữa đến<br>Năm mới 2027</span></div>
+        </div>
+        <div class="xc-cta"><a href="#combo" class="btn btn-primary">Xem combo quà</a><a href="#lien-he" class="btn btn-ghost" data-topic="Combo quà tặng">Đặt quà số lượng</a></div>
+        <small class="xc-note">🎄 Nên đặt sớm để kịp nhận hàng trước Noel. Cần gói quà, ghi thiệp hay giao nhiều địa chỉ – nhắn shop qua Zalo 0799 878 171.</small>
+      </div>
+      <div class="xc-right">
+        <h3>Gợi ý quà theo người nhận</h3>
+        <ul class="xc-list">
+          <li><i>👵</i><div><b>Biếu ông bà, cha mẹ</b><span>Kẹo dừa nguyên vị không thêm đường tinh luyện · Trà mãng cầu</span></div></li>
+          <li><i>👩‍💼</i><div><b>Đồng nghiệp, văn phòng</b><span>Dừa sấy giòn 3 vị · Kẹo dừa mix nhiều vị</span></div></li>
+          <li><i>🤝</i><div><b>Đối tác, khách hàng</b><span>Set quà đặc sản xứ dừa · Báo giá sỉ cho đơn số lượng</span></div></li>
+          <li><i>🧒</i><div><b>Các bạn nhỏ</b><span>Dừa sấy vị sữa, vani · Mứt dừa non nhiều màu</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- PRODUCTS -->
 <section id="san-pham">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="eyebrow">Sản phẩm</span>
+      <span class="eyebrow">Sản phẩm <span class="xmas-only">· Mùa Noel</span></span>
       <h2>Thưởng trà, ăn vặt & gian bếp xứ dừa</h2>
       <p>Chọn món bạn thích và thêm vào giỏ. Chúng tôi sẽ liên hệ xác nhận đơn và phí giao hàng.</p>
     </div>
@@ -1099,6 +1227,8 @@ footer .crane svg{opacity:.8;filter:none}
 </main>
 
 <footer>
+  <div class="xmas-only snow foot-snow" aria-hidden="true"></div>
+  <div class="xmas-only xm-foot">🎄 Merry Christmas & Happy New Year 2027 – Funny Fruit chúc bạn mùa lễ an lành, ấm áp! 🎄</div>
   <div class="paper-bits" data-bits="4" aria-hidden="true"></div>
   <div class="wrap">
     <div class="foot-grid">
@@ -1127,6 +1257,7 @@ footer .crane svg{opacity:.8;filter:none}
   <div class="drawer-foot">
     <div class="total"><span>Tạm tính</span><span id="cartTotal">0đ</span></div>
     <small>Chưa gồm phí vận chuyển. Chúng tôi sẽ gọi xác nhận đơn.</small>
+    <label class="xmas-only xm-wrap"><input type="checkbox" id="giftWrap"> 🎁 Tôi muốn gói quà / ghi thiệp Giáng sinh (shop sẽ báo phí nếu có)</label>
     <button class="btn btn-primary" id="checkout">Gửi đơn đặt hàng</button>
   </div>
 </aside>
@@ -1233,18 +1364,26 @@ function renderFilters(){
   $("#filters").innerHTML = CATS.map(c =>
     `<button class="filter ${c.id===current?"active":""}" data-cat="${c.id}" role="tab">${c.name}</button>`).join("");
 }
+const XGIFT={
+  duasay:"Gợi ý quà Noel: món ăn vặt giòn thơm cho tiệc cuối năm, hợp làm quà văn phòng.",
+  keo:"Gợi ý quà Noel: hộp kẹo bọc riêng từng viên, hợp bày khay tiệc và biếu gia đình.",
+  tra:"Gợi ý quà Noel: hợp bày khay trà tiếp khách mùa lễ, Tết.",
+  bep:"Gợi ý quà Noel: món quà bếp xứ dừa cho người yêu nấu nướng."
+};
 function renderGrid(){
   const list = current==="all" ? P : P.filter(p=>p.cat===current);
   $("#grid").innerHTML = list.map(p => `
     <article class="card">
       <div class="card-art" style="background:${BG[p.cat]}">
         <span class="size">${p.size}</span>
+        ${!p.soon?'<span class="xmas-only xm-corner">🎄 Quà Noel</span>':''}
         ${p.soon?'<span class="soon">Sắp ra mắt</span>':''}
         ${p.imgs?`<img src="${IMG[p.imgs[0]]}" alt="${p.name}" loading="lazy" data-gallery="${p.id}" class="${COVER.has(p.imgs[0])?"":"pack"}">${p.imgs.length>1?`<span class="more">📷 ${p.imgs.length} ảnh</span>`:""}`:`<span class="emo" aria-hidden="true">${p.emo}</span>`}
       </div>
       <div class="card-body">
         <h3>${p.name}</h3>
         <p>${p.desc}</p>
+        ${!p.soon&&XGIFT[p.cat]?`<div class="xmas-only xm-tip">🎁 ${XGIFT[p.cat]}</div>`:""}
         ${p.tags?`<div class="tags">${p.tags.map(t=>`<span class="tag warn">${t}</span>`).join("")}</div>`:""}
         <div class="card-foot">
           <span class="price">${p.soon?"Sắp có":fmt(p.price)}</span>
@@ -1263,6 +1402,7 @@ $("#combos").innerHTML = COMBOS.map((c,i)=>{
   const total = c.add.reduce((s,id)=>s+byId(id).price,0);
   return `<div class="combo reveal">
     ${c.img?`<img class="combo-img" src="${IMG[c.img]}" alt="Combo ${c.name}" loading="lazy">`:`<div class="em">${c.em}</div>`}
+    <span class="xmas-only xm-combo">🎁 Quà Giáng sinh</span>
     <h3>${c.name}</h3>
     <ul>${c.items.map(x=>`<li>${x}</li>`).join("")}</ul>
     <p style="font-size:.88rem;color:var(--muted)">${c.note}</p>
@@ -1326,7 +1466,7 @@ $("#checkout").onclick=()=>{
   const lines=ids.map(id=>`- ${byId(id).name} (${byId(id).size}) x ${cart[id]} = ${byId(id).price?fmt(byId(id).price*cart[id]):"báo giá sau"}`);
   const total=ids.reduce((s,id)=>s+byId(id).price*cart[id],0);
   $("#topic").value="Đặt hàng lẻ";
-  $("#msg").value=`Tôi muốn đặt:\n${lines.join("\n")}\nTạm tính: ${fmt(total)}\nĐịa chỉ nhận hàng: `;
+  $("#msg").value=`Tôi muốn đặt:\n${lines.join("\n")}\nTạm tính: ${fmt(total)}\n${document.body.classList.contains("xmas")&&$("#giftWrap")&&$("#giftWrap").checked?"Yêu cầu: gói quà / thiệp Giáng sinh. Nội dung thiệp: \n":""}Địa chỉ nhận hàng: `;
   openCart(false);
   location.hash="#lien-he";
   setTimeout(()=>$("#contactForm [name=name]").focus(),400);
@@ -1561,6 +1701,37 @@ document.addEventListener("keydown",e=>{ if(e.key==="Escape" && !$("#lb").classL
       box.appendChild(el);
     }
   });
+})();
+
+
+/* Giáng sinh: tự bật từ 1/12 đến 6/1. Đổi XMAS thành true/false để bật/tắt thủ công */
+const XMAS="auto";
+(function(){
+  const d=new Date(), m=d.getMonth()+1, day=d.getDate();
+  const on = XMAS===true || (XMAS==="auto" && (m===12 || (m===1 && day<=6)));
+  if(!on) return;
+  document.body.classList.add("xmas");
+  const L=$("#xmasLights"), n=Math.round(innerWidth/38);
+  L.innerHTML=Array.from({length:n},()=>'<span class="bulb"></span>').join("");
+  const S=$("#snow"), H=S.parentElement.offsetHeight||800, k=innerWidth<760?18:36;
+  for(let i=0;i<k;i++){ const f=document.createElement("span"); f.className="flake"; f.textContent=Math.random()<.5?"❄":"•";
+    f.style.left=Math.random()*100+"%"; f.style.fontSize=(8+Math.random()*12)+"px";
+    f.style.animationDuration=(8+Math.random()*10)+"s"; f.style.animationDelay=(-Math.random()*18)+"s";
+    f.style.setProperty("--dx",(Math.random()*80-40)+"px"); f.style.setProperty("--h",(H+40)+"px"); S.appendChild(f); }
+})();
+
+
+(function(){ if(!document.body.classList.contains("xmas")) return;
+  const now=new Date(), y=now.getFullYear(), m=now.getMonth()+1;
+  const noel=new Date(m===1?y-1:y,11,25), ny=new Date(m===1?y:y+1,0,1);
+  const days=d=>Math.max(0,Math.ceil((d-now)/864e5));
+  const dn=days(noel); $("#cdNoel").textContent=dn===0?"🎄":dn; if(dn===0) $("#cdNoel").nextElementSibling.innerHTML="Giáng sinh<br>vui vẻ!";
+  $("#cdNY").textContent=days(ny);
+  const F=document.querySelector(".foot-snow"); if(F){ const H=F.parentElement.offsetHeight||400;
+    for(let i=0;i<(innerWidth<760?10:20);i++){ const f=document.createElement("span"); f.className="flake"; f.textContent=Math.random()<.5?"❄":"•";
+      f.style.left=Math.random()*100+"%"; f.style.fontSize=(8+Math.random()*10)+"px"; f.style.animationDuration=(8+Math.random()*10)+"s"; f.style.animationDelay=(-Math.random()*18)+"s";
+      f.style.setProperty("--dx",(Math.random()*60-30)+"px"); f.style.setProperty("--h",(H+40)+"px"); F.appendChild(f);} }
+  document.querySelectorAll('a[href="#giang-sinh"]').forEach(a=>a.hidden=false);
 })();
 
 $("#yr").textContent=new Date().getFullYear();
