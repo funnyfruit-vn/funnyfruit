@@ -295,7 +295,7 @@ footer a:hover{color:#fff}
 .reader-body p{margin-bottom:12px}
 .reader-body ul,.reader-body ol{padding-left:22px;margin-bottom:12px}
 .reader-body li{margin-bottom:6px}
-.reader-body img{width:100%;border-radius:14px;margin:8px 0 16px}
+.reader-body img{max-height:70vh;object-fit:contain;background:#2a2018;width:100%;border-radius:14px;margin:8px 0 16px}
 .reader-body .tip{background:var(--mint);border-left:4px solid var(--leaf);padding:14px 16px;border-radius:10px;margin-top:18px}
 .reader-body .src{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:20px;font-style:italic}
 .reader-body .cta{margin-top:26px;display:flex;gap:10px;flex-wrap:wrap}
@@ -836,6 +836,24 @@ html,body{overflow-x:clip;max-width:100%}
 .hero-cta{gap:7px}.hero-cta .btn{padding:10px 14px}
 .hero-right p{font-size:.78rem;line-height:1.6;margin-bottom:8px}
 .hero-stats div{padding-top:4px}.hero-stats b{font-size:1.1rem}
+
+/* chim hạc giấy bay */
+.hero,footer{position:relative}
+footer{overflow:hidden}
+.hero > .wrap,footer > .wrap{position:relative;z-index:1}
+.paper-bits{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.crane{position:absolute;left:0;width:var(--w);animation:craneFly var(--d) linear var(--delay) infinite;will-change:transform}
+.crane .bob{animation:craneBob var(--b) ease-in-out infinite}
+.crane svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 8px 6px rgba(58,40,22,.28))}
+.crane polygon{stroke:#b9a988;stroke-width:.6;stroke-linejoin:round}
+footer .crane polygon{stroke:none}
+.crane .wing{transform-box:view-box;transform-origin:50px 33px;animation:flap var(--f) ease-in-out infinite}
+.crane .wing.back{animation-delay:calc(var(--f) * -.08)}
+@keyframes craneFly{0%{transform:translateX(-140px)}100%{transform:translateX(calc(100vw + 140px))}}
+@keyframes craneBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-22px) rotate(4deg)}}
+@keyframes flap{0%,100%{transform:scaleY(1)}50%{transform:scaleY(-.45)}}
+footer .crane svg{opacity:.8;filter:none}
+@media (prefers-reduced-motion:reduce){.paper-bits{display:none}}
 </style>
 </head>
 <body>
@@ -876,6 +894,7 @@ html,body{overflow-x:clip;max-width:100%}
 <main>
 <!-- HERO -->
 <section class="hero" id="hero">
+  <div class="paper-bits" data-bits="6" aria-hidden="true"></div>
   <div class="wrap">
     <div class="paper-mast">
       <span>Số đặc biệt · Xuất bản tại Mỏ Cày</span>
@@ -924,7 +943,7 @@ html,body{overflow-x:clip;max-width:100%}
         <div class="hero-stats">
           <div><b>20+</b><span>sản phẩm & hương vị</span></div>
           <div><b>50–60%</b><span>nước cốt dừa trong kẹo</span></div>
-          <div><b>OCOP 4★</b><span>dừa sấy giòn (2020)</span></div>
+          <div><b>Tiêu biểu 2026</b><span>SP CNNT cấp tỉnh – dừa sấy giòn</span></div>
         </div>
       </aside>
     </div>
@@ -1023,6 +1042,7 @@ html,body{overflow-x:clip;max-width:100%}
     <div class="filters" id="postFilters">
       <button class="filter active" data-pcat="all">Tất cả</button>
       <button class="filter" data-pcat="mon">Món ngon</button>
+      <button class="filter" data-pcat="tin">Tin Funny Fruit</button>
       <button class="filter" data-pcat="thitruong">Thị trường dừa</button>
     </div>
     <div class="posts" id="posts"></div>
@@ -1079,6 +1099,7 @@ html,body{overflow-x:clip;max-width:100%}
 </main>
 
 <footer>
+  <div class="paper-bits" data-bits="4" aria-hidden="true"></div>
   <div class="wrap">
     <div class="foot-grid">
       <div>
@@ -1194,7 +1215,7 @@ const FAQS = [
 ];
 
 const COVER = new Set(["cuhu1","cuhu2","cuhu3","cuhu4","mut","mut-pouch","mut-basket"]);
-const IMG = {"cuhu1": "images/cuhu1.jpg", "cuhu2": "images/cuhu2.jpg", "cuhu3": "images/cuhu3.jpg", "cuhu4": "images/cuhu4.jpg", "khom1": "images/khom1.jpg", "khom2": "images/khom2.jpg", "chuoi1": "images/chuoi1.jpg", "chuoi2": "images/chuoi2.jpg", "duanon1": "images/duanon1.jpg", "duanon2": "images/duanon2.jpg", "mau": "images/mau.jpg", "dsvani": "images/dsvani.jpg", "dstt": "images/dstt.jpg", "dsto": "images/dsto.jpg", "dssua": "images/dssua.jpg", "dskd": "images/dskd.jpg", "tra": "images/tra.jpg", "mut": "images/mut.jpg", "kdmix": "images/kdmix.jpg", "kdme": "images/kdme.jpg", "kdkd": "images/kdkd.jpg", "kdsrld": "images/kdsrld.jpg", "kdcf": "images/kdcf.jpg", "kdsrdp": "images/kdsrdp.jpg", "dau": "images/dau.jpg", "cb1": "images/cb1.jpg", "cb2": "images/cb2.jpg", "cb3": "images/cb3.jpg", "cb4": "images/cb4.jpg", "choco": "images/choco.jpg", "duanon0": "images/duanon0.jpg", "khom0": "images/khom0.jpg", "chuoi0": "images/chuoi0.jpg", "kd-kd-0-1": "images/kd-kd-0-1.jpg", "kd-kd-0-0": "images/kd-kd-0-0.jpg", "ds-to-1-1": "images/ds-to-1-1.jpg", "ds-to-1-2": "images/ds-to-1-2.jpg", "ds-to-1-3": "images/ds-to-1-3.jpg", "ds-nb-2-7": "images/ds-nb-2-7.jpg", "ds-nb-2-3": "images/ds-nb-2-3.jpg", "ds-nb-2-4": "images/ds-nb-2-4.jpg", "kd-srdp-3-1": "images/kd-srdp-3-1.jpg", "kd-srdp-3-0": "images/kd-srdp-3-0.jpg", "kd-cf-6-3": "images/kd-cf-6-3.jpg", "kd-cf-6-2": "images/kd-cf-6-2.jpg", "kd-mix-7-1": "images/kd-mix-7-1.jpg", "kd-mix-7-0": "images/kd-mix-7-0.jpg", "mt-mut-8-0": "images/mt-mut-8-0.jpg", "mt-mut-8-2": "images/mt-mut-8-2.jpg", "kd-srld-9-1": "images/kd-srld-9-1.jpg", "kd-srld-9-0": "images/kd-srld-9-0.jpg", "ds-tt-10-7": "images/ds-tt-10-7.jpg", "ds-tt-10-9": "images/ds-tt-10-9.jpg", "ds-tt-10-5": "images/ds-tt-10-5.jpg", "hero1": "images/hero1.jpg", "hero2": "images/hero2.jpg", "hero3": "images/hero3.jpg", "hero4": "images/hero4.jpg", "hero5": "images/hero5.jpg", "hero6": "images/hero6.jpg", "mut-pouch": "images/mut-pouch.jpg", "mut-basket": "images/mut-basket.jpg", "mut-tea": "images/mut-tea.jpg", "cert-attp": "images/cert-attp.jpg", "cert-iso": "images/cert-iso.jpg", "cert-kv2024": "images/cert-kv2024.jpg", "cert-tinh2024": "images/cert-tinh2024.jpg", "cert-tinh2020": "images/cert-tinh2020.jpg", "cert-dmst2022": "images/cert-dmst2022.jpg", "cert-ocop1": "images/cert-ocop1.jpg", "cert-ocop2": "images/cert-ocop2.jpg", "cert-ocop3": "images/cert-ocop3.jpg", "cert-ocop4": "images/cert-ocop4.jpg", "cert-nop1": "images/cert-nop1.jpg", "cert-nop2": "images/cert-nop2.jpg", "cert-nop3": "images/cert-nop3.jpg", "cert-nop4": "images/cert-nop4.jpg", "cert-eu1": "images/cert-eu1.jpg", "cert-eu2": "images/cert-eu2.jpg", "cert-eu3": "images/cert-eu3.jpg"};
+const IMG = {"cuhu1": "images/cuhu1.jpg", "cuhu2": "images/cuhu2.jpg", "cuhu3": "images/cuhu3.jpg", "cuhu4": "images/cuhu4.jpg", "khom1": "images/khom1.jpg", "khom2": "images/khom2.jpg", "chuoi1": "images/chuoi1.jpg", "chuoi2": "images/chuoi2.jpg", "duanon1": "images/duanon1.jpg", "duanon2": "images/duanon2.jpg", "mau": "images/mau.jpg", "dsvani": "images/dsvani.jpg", "dstt": "images/dstt.jpg", "dsto": "images/dsto.jpg", "dssua": "images/dssua.jpg", "dskd": "images/dskd.jpg", "tra": "images/tra.jpg", "mut": "images/mut.jpg", "kdmix": "images/kdmix.jpg", "kdme": "images/kdme.jpg", "kdkd": "images/kdkd.jpg", "kdsrld": "images/kdsrld.jpg", "kdcf": "images/kdcf.jpg", "kdsrdp": "images/kdsrdp.jpg", "dau": "images/dau.jpg", "cb1": "images/cb1.jpg", "cb2": "images/cb2.jpg", "cb3": "images/cb3.jpg", "cb4": "images/cb4.jpg", "choco": "images/choco.jpg", "duanon0": "images/duanon0.jpg", "khom0": "images/khom0.jpg", "chuoi0": "images/chuoi0.jpg", "kd-kd-0-1": "images/kd-kd-0-1.jpg", "kd-kd-0-0": "images/kd-kd-0-0.jpg", "ds-to-1-1": "images/ds-to-1-1.jpg", "ds-to-1-2": "images/ds-to-1-2.jpg", "ds-to-1-3": "images/ds-to-1-3.jpg", "ds-nb-2-7": "images/ds-nb-2-7.jpg", "ds-nb-2-3": "images/ds-nb-2-3.jpg", "ds-nb-2-4": "images/ds-nb-2-4.jpg", "kd-srdp-3-1": "images/kd-srdp-3-1.jpg", "kd-srdp-3-0": "images/kd-srdp-3-0.jpg", "kd-cf-6-3": "images/kd-cf-6-3.jpg", "kd-cf-6-2": "images/kd-cf-6-2.jpg", "kd-mix-7-1": "images/kd-mix-7-1.jpg", "kd-mix-7-0": "images/kd-mix-7-0.jpg", "mt-mut-8-0": "images/mt-mut-8-0.jpg", "mt-mut-8-2": "images/mt-mut-8-2.jpg", "kd-srld-9-1": "images/kd-srld-9-1.jpg", "kd-srld-9-0": "images/kd-srld-9-0.jpg", "ds-tt-10-7": "images/ds-tt-10-7.jpg", "ds-tt-10-9": "images/ds-tt-10-9.jpg", "ds-tt-10-5": "images/ds-tt-10-5.jpg", "hero1": "images/hero1.jpg", "hero2": "images/hero2.jpg", "hero3": "images/hero3.jpg", "hero4": "images/hero4.jpg", "hero5": "images/hero5.jpg", "hero6": "images/hero6.jpg", "mut-pouch": "images/mut-pouch.jpg", "mut-basket": "images/mut-basket.jpg", "mut-tea": "images/mut-tea.jpg", "cert-attp": "images/cert-attp.jpg", "cert-iso": "images/cert-iso.jpg", "cert-kv2024": "images/cert-kv2024.jpg", "cert-tinh2024": "images/cert-tinh2024.jpg", "cert-tinh2020": "images/cert-tinh2020.jpg", "cert-dmst2022": "images/cert-dmst2022.jpg", "cert-ocop1": "images/cert-ocop1.jpg", "cert-ocop2": "images/cert-ocop2.jpg", "cert-ocop3": "images/cert-ocop3.jpg", "cert-ocop4": "images/cert-ocop4.jpg", "cert-nop1": "images/cert-nop1.jpg", "cert-nop2": "images/cert-nop2.jpg", "cert-nop3": "images/cert-nop3.jpg", "cert-nop4": "images/cert-nop4.jpg", "cert-eu1": "images/cert-eu1.jpg", "cert-eu2": "images/cert-eu2.jpg", "cert-eu3": "images/cert-eu3.jpg", "news-award": "images/news-award.jpg", "news-group": "images/news-group.jpg", "news-open": "images/news-open.jpg", "news-award2": "images/news-award2.jpg"};
 const fmt = n => n ? n.toLocaleString("vi-VN") + "đ" : "Liên hệ";
 const $ = s => document.querySelector(s);
 const byId = id => P.find(p => p.id === id);
@@ -1360,6 +1381,21 @@ const HERO_SLIDES = [
 document.querySelectorAll("[data-img]").forEach(el=>el.style.backgroundImage=`url('${IMG[el.dataset.img]}')`);
 
 const POSTS = [
+ {id:"tieu-bieu-cap-tinh-2026", cat:"tin", img:"news-group", time:"4 phút", title:"Dừa sấy giòn Funny Fruit được công nhận Sản phẩm công nghiệp nông thôn tiêu biểu cấp tỉnh năm 2026",
+  excerpt:"Tối 18/11/2026, tại Lễ tôn vinh của tỉnh Vĩnh Long, Công ty TNHH Funny Fruit vinh dự nhận giấy chứng nhận cho sản phẩm Dừa sấy giòn – một trong 70 sản phẩm được tỉnh công nhận năm nay.",
+  body:`<p>Tối ngày 18/11/2026, trong khuôn khổ Tuần lễ Văn hóa, Thể thao và Du lịch chào mừng Ngày Văn hóa Việt Nam và Lễ hội Ok Om Bok năm 2026, tỉnh Vĩnh Long tổ chức Lễ khai mạc Hội chợ xúc tiến thương mại sản phẩm công nghiệp nông thôn tiêu biểu và sản phẩm OCOP, đồng thời tôn vinh, trao giấy chứng nhận Sản phẩm công nghiệp nông thôn tiêu biểu cấp tỉnh năm 2026.</p>
+<p>Tại buổi lễ, <b>Công ty TNHH Funny Fruit</b> vinh dự nhận giấy chứng nhận cho sản phẩm <b>Dừa sấy giòn</b>.</p>
+<img src="${IMG["news-award"]}" alt="Đại diện Công ty TNHH Funny Fruit nhận giấy chứng nhận sản phẩm Dừa sấy giòn" loading="lazy">
+<h3>70 sản phẩm tiêu biểu của tỉnh Vĩnh Long</h3>
+<p>Theo Quyết định số 7468/QĐ-UBND của UBND tỉnh Vĩnh Long, năm 2026 toàn tỉnh có 70 sản phẩm, bộ sản phẩm của 66 cơ sở công nghiệp nông thôn được công nhận là sản phẩm công nghiệp nông thôn tiêu biểu cấp tỉnh. Các sản phẩm thuộc nhóm chế biến nông – lâm – thủy sản, thủ công mỹ nghệ và các sản phẩm công nghiệp khác, trong đó có nhiều đặc sản từ dừa của địa phương.</p>
+<p>Hội đồng bình chọn đã chấm điểm, đánh giá các sản phẩm từ cuối tháng 10/2026. Theo Sở Công Thương, việc công nhận nhằm tôn vinh những sản phẩm có tiềm năng phát triển, khuyến khích các cơ sở nâng cao chất lượng, cải tiến bao bì, xây dựng thương hiệu và mở rộng thị trường.</p>
+<img src="${IMG["news-group"]}" alt="Các đơn vị nhận giấy chứng nhận sản phẩm công nghiệp nông thôn tiêu biểu cấp tỉnh năm 2026" loading="lazy">
+<h3>Hành trình của dừa sấy giòn Funny Fruit</h3>
+<p>Dừa sấy giòn là sản phẩm chủ lực của Funny Fruit, được làm từ cơm dừa xứ Mỏ Cày, sấy giòn với nhiều hương vị: vị sữa, nguyên vị không đường, truyền thống, tỏi ớt, vani… Trước đó, bộ sản phẩm dừa sấy giòn của Funny Fruit cũng từng được công nhận sản phẩm công nghiệp nông thôn tiêu biểu cấp tỉnh (năm 2020 và 2024) và cấp khu vực (năm 2024).</p>
+<p>Lần công nhận năm 2026 là sự ghi nhận cho nỗ lực không ngừng của tập thể Funny Fruit trong việc giữ trọn vị dừa quê nhà, đồng thời chăm chút chất lượng và bao bì để sản phẩm xứ dừa đến gần hơn với người tiêu dùng trong và ngoài nước.</p>
+<img src="${IMG["news-open"]}" alt="Lễ khai mạc Hội chợ xúc tiến thương mại sản phẩm công nghiệp nông thôn tiêu biểu và sản phẩm OCOP" loading="lazy">
+<div class="tip">💛 Funny Fruit xin chân thành cảm ơn UBND tỉnh Vĩnh Long, Sở Công Thương, Hội đồng bình chọn cùng quý khách hàng đã luôn đồng hành và tin dùng sản phẩm của chúng tôi.</div>
+<p class="src">Nguồn tham khảo: Báo Vĩnh Long – “Công nhận 70 sản phẩm công nghiệp nông thôn tiêu biểu cấp tỉnh” (18/11/2026). Ảnh: Funny Fruit.</p>`},
  {id:"mut-dua-tet", cat:"mon", img:"mut-pouch", time:"4 phút", title:"Mứt dừa non ít đường – sắc màu khay mứt ngày Tết",
   excerpt:"Lát dừa non dẻo mềm, ngũ sắc từ củ quả tự nhiên. Cách chọn, bày và bảo quản mứt dừa để giữ ngon suốt mùa Tết.",
   body:`<p>Mứt dừa là món không thể thiếu trên khay mứt Tết miền Nam. Funny Fruit chọn cơm dừa non, cắt lát dày để miếng mứt mềm dẻo thay vì khô cứng, áo một lớp đường mỏng cho vị ngọt thanh.</p>
@@ -1439,17 +1475,18 @@ const POSTS = [
 <p class="src">Nguồn: Tuổi Trẻ, Vietnam+, Nhân Dân.</p>`}
 ];
 
+const CATN={mon:"Món ngon",thitruong:"Thị trường dừa",tin:"Tin Funny Fruit"};
 let pcat="all";
 function renderPosts(){
   const list=POSTS.filter(p=>pcat==="all"||p.cat===pcat);
   $("#posts").innerHTML=list.map((p,i)=>`<article class="post ${i===0?"feature":""}" data-post="${p.id}" tabindex="0">
-    <div class="post-img" style="background-image:url('${IMG[p.img]}')"><span class="post-cat ${p.cat==="thitruong"?"mk":""}">${p.cat==="mon"?"Món ngon":"Thị trường dừa"}</span></div>
+    <div class="post-img" style="background-image:url('${IMG[p.img]}')"><span class="post-cat ${p.cat!=="mon"?"mk":""}">${CATN[p.cat]}</span></div>
     <div class="post-body"><h3>${p.title}</h3><p>${p.excerpt}</p><span class="more-link">Đọc tiếp · ${p.time} →</span></div></article>`).join("");
 }
 $("#postFilters").addEventListener("click",e=>{const b=e.target.closest("[data-pcat]"); if(!b) return; pcat=b.dataset.pcat; document.querySelectorAll("#postFilters .filter").forEach(x=>x.classList.toggle("active",x===b)); renderPosts();});
 function openPost(id){ const p=POSTS.find(x=>x.id===id); if(!p) return;
   $("#readerCover").style.backgroundImage=`url('${IMG[p.img]}')`;
-  $("#readerBody").innerHTML=`<div class="meta">${p.cat==="mon"?"Món ngon":"Thị trường dừa"} · ${p.time} đọc</div><h2>${p.title}</h2>${p.body}
+  $("#readerBody").innerHTML=`<div class="meta">${CATN[p.cat]} · ${p.time} đọc</div><h2>${p.title}</h2>${p.body}
    <div class="cta"><a href="#san-pham" class="btn btn-primary" data-closepost>Xem sản phẩm</a><a href="https://zalo.me/0799878171" target="_blank" rel="noopener" class="btn btn-ghost">Hỏi shop qua Zalo</a></div>`;
   $("#reader").classList.add("show"); $("#reader").scrollTop=0; document.body.style.overflow="hidden"; history.replaceState(null,"","#bai-viet/"+id); }
 function closePost(){ $("#reader").classList.remove("show"); document.body.style.overflow=""; if(location.hash.startsWith("#bai-viet/")) history.replaceState(null,"","#bai-viet"); }
@@ -1493,6 +1530,37 @@ document.addEventListener("keydown",e=>{ if(e.key==="Escape" && !$("#lb").classL
   $("#fabCart").onclick=()=>{ setOpen(false); const n=+$("#cartCount").textContent; if(n>0) openCart(true); else { location.hash="#san-pham"; toast("Chọn sản phẩm rồi bấm + để thêm vào giỏ"); } };
   const sync=()=>{ const n=$("#cartCount").textContent; $("#fabCount").textContent=n; $("#fabDot").textContent=n; $("#fabDot").classList.toggle("show",+n>0); };
   new MutationObserver(sync).observe($("#cartCount"),{childList:true,characterData:true,subtree:true}); sync();
+})();
+
+
+/* chim hạc giấy bay ở đầu và cuối trang */
+(function(){
+  const crane=(c1,c2,c3)=>`<svg viewBox="0 0 100 60" aria-hidden="true">
+    <polygon class="wing back" points="41,34 55,31 28,4" fill="${c3}"/>
+    <polygon points="41,38 35,34 8,14" fill="${c2}"/>
+    <polygon points="35,38 50,30 66,37 50,45" fill="${c1}"/>
+    <polygon points="50,30 66,37 50,40" fill="${c2}"/>
+    <polygon points="58,38 66,34 86,10" fill="${c1}"/>
+    <polygon points="86,10 95,19 85,15" fill="${c2}"/>
+    <polygon class="wing" points="45,33 61,32 68,1" fill="${c1}"/>
+    <polygon class="wing" points="53,33 61,32 68,1" fill="${c2}" opacity=".7"/>
+  </svg>`;
+  document.querySelectorAll(".paper-bits").forEach(box=>{
+    const isFoot=!!box.closest("footer");
+    const n=innerWidth<760?Math.max(2,Math.ceil(+box.dataset.bits/2)):+box.dataset.bits;
+    const cols=isFoot?["#f3e6c8","#d9c7a2","#c4ae86"]:["#ffffff","#ece6da","#d8cfbf"];
+    for(let k=0;k<n;k++){
+      const el=document.createElement("div"); el.className="crane";
+      el.innerHTML=`<div class="bob">${crane(...cols)}</div>`;
+      el.style.top=(5+Math.random()*(isFoot?70:80))+"%";
+      el.style.setProperty("--w",(isFoot?50:70)+Math.random()*(isFoot?30:50)+"px");
+      el.style.setProperty("--d",(22+Math.random()*18)+"s");
+      el.style.setProperty("--delay",(-Math.random()*40)+"s");
+      el.style.setProperty("--b",(3+Math.random()*2.5)+"s");
+      el.style.setProperty("--f",(.7+Math.random()*.5)+"s");
+      box.appendChild(el);
+    }
+  });
 })();
 
 $("#yr").textContent=new Date().getFullYear();
