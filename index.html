@@ -775,6 +775,67 @@ footer p{font-size:.8rem}
 html,body{overflow-x:clip;max-width:100%}
 .collage{margin:0 10px}
 
+
+/* ===== TV CŨ + CÂN ĐỐI ĐẦU TRANG ===== */
+.hero-grid3{grid-template-columns:1fr 2.2fr 1fr;gap:30px;align-items:center}
+.hero-left,.hero-right{display:flex;flex-direction:column;justify-content:center}
+.hero-right p:last-of-type{margin-bottom:14px}
+.hero-stats{grid-template-columns:1fr;gap:6px}
+.tv-wrap{position:relative;padding-top:64px;max-width:640px;margin:0 auto;width:100%}
+.tv-antenna{position:absolute;top:0;left:50%;width:220px;height:70px;transform:translateX(-50%);pointer-events:none}
+.ant{position:absolute;bottom:8px;width:4px;height:78px;background:linear-gradient(#cfc3a8,#6d5a43);border-radius:2px;transform-origin:bottom center}
+.ant::after{content:"";position:absolute;top:-6px;left:-3px;width:10px;height:10px;border-radius:50%;background:#b2412a}
+.ant.l{left:calc(50% - 2px);transform:rotate(-34deg)}
+.ant.r{left:calc(50% - 2px);transform:rotate(30deg)}
+.ant-base{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:70px;height:18px;border-radius:40px 40px 6px 6px;background:radial-gradient(ellipse at 50% 20%,#8a5a35,#4a2e18)}
+.tv{position:relative;margin:0;display:flex;gap:16px;padding:22px;border-radius:26px;
+ background:repeating-linear-gradient(92deg,rgba(255,255,255,.04) 0 2px,transparent 2px 9px),linear-gradient(160deg,#9a6438,#6b3f20 55%,#4f2d15);
+ box-shadow:inset 0 2px 0 rgba(255,230,190,.35),inset 0 -6px 12px rgba(0,0,0,.35),0 18px 30px rgba(58,40,22,.38),0 0 0 3px #3a2816}
+.tv-screen-bezel{flex:1;padding:14px;border-radius:22px;background:linear-gradient(145deg,#2a2018,#0f0b07);box-shadow:inset 0 0 0 2px #5c432a,inset 0 4px 10px rgba(0,0,0,.8)}
+.tv .tv-screen{aspect-ratio:4/3;border-radius:28px/34px;box-shadow:inset 0 0 40px rgba(0,0,0,.7);overflow:hidden;position:relative;background:#111}
+.tv .tv-screen::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;
+ background:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.18),transparent 45%),radial-gradient(ellipse at center,transparent 58%,rgba(0,0,0,.55))}
+.tv .tv-screen::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px);mix-blend-mode:multiply;animation:flick 4s infinite}
+@keyframes flick{0%,96%,100%{opacity:1}97%{opacity:.7}98%{opacity:1}99%{opacity:.82}}
+.tv .hero-media{filter:sepia(.35) saturate(.85) contrast(1.08) brightness(1.02)}
+.tv .rec{top:16px;left:22px;z-index:4}
+.tv .hero-caption{z-index:4;bottom:28px}
+.tv .hero-dots{z-index:4}
+.vf{display:none}
+.tv-panel{width:84px;flex:none;display:flex;flex-direction:column;align-items:center;gap:14px;padding:12px 6px;border-radius:14px;background:linear-gradient(#e6d3a8,#c9b07c);box-shadow:inset 0 0 0 2px #8a6a3d,inset 0 2px 6px rgba(0,0,0,.25)}
+.tv-brand{font-family:"Alfa Slab One",serif;font-size:.7rem;line-height:1.05;text-align:center;color:#8a2c19;letter-spacing:.04em}
+.knob{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7a5a3a,#2a1a0d 70%);box-shadow:0 3px 5px rgba(0,0,0,.4),inset 0 0 0 3px #3a2816;position:relative}
+.knob::after{content:"";position:absolute;left:50%;top:5px;width:3px;height:11px;margin-left:-1.5px;background:#e9b65a;border-radius:2px}
+.knob.big{width:48px;height:48px;animation:tune 9s ease-in-out infinite}
+@keyframes tune{0%,100%{transform:rotate(-20deg)}50%{transform:rotate(40deg)}}
+.speaker{flex:1;width:52px;min-height:50px;border-radius:8px;background:repeating-linear-gradient(0deg,#3a2816 0 3px,#c9b07c 3px 7px);box-shadow:inset 0 0 0 2px #8a6a3d}
+.tv-led{width:9px;height:9px;border-radius:50%;background:#e2452c;box-shadow:0 0 8px #ff6a4a;animation:blink 1.6s steps(2) infinite}
+.tv-legs{display:flex;justify-content:space-between;padding:0 18%;height:26px}
+.tv-legs span{width:14px;height:26px;background:linear-gradient(#5a3418,#2e1a0b);border-radius:0 0 4px 4px;transform:skewX(-10deg)}
+.tv-legs span:last-child{transform:skewX(10deg)}
+@media (max-width:960px){.hero-grid3{grid-template-columns:1fr 1fr}.tv-wrap{grid-column:1/-1;order:-1}}
+@media (max-width:760px){
+ .hero-grid3{grid-template-columns:1fr}
+ .tv-wrap{padding-top:48px}
+ .tv-antenna{height:54px}.ant{height:60px}
+ .tv{padding:12px;gap:10px;border-radius:18px}
+ .tv-screen-bezel{padding:8px;border-radius:14px}
+ .tv-panel{width:50px;gap:10px;padding:8px 4px}
+ .tv-brand{font-size:.5rem}
+ .knob{width:26px;height:26px}.knob.big{width:32px;height:32px}
+ .knob::after{height:8px;top:3px}
+ .speaker{width:34px;min-height:36px}
+ .tv .hero-caption{font-size:.6rem;bottom:22px;padding:4px 8px}
+ .tv .rec{font-size:.6rem;left:14px;top:10px}
+ .hero-stats{grid-template-columns:repeat(3,1fr)}
+}
+
+.hero-left .arrow-sign{padding:14px 10px 38px;margin:4px 0 12px}
+.hero-left .arrow-sign b{font-size:1.7rem}
+.hero .hero-left .lead{font-size:.8rem;line-height:1.6;margin-bottom:12px}
+.hero-cta{gap:7px}.hero-cta .btn{padding:10px 14px}
+.hero-right p{font-size:.78rem;line-height:1.6;margin-bottom:8px}
+.hero-stats div{padding-top:4px}.hero-stats b{font-size:1.1rem}
 </style>
 </head>
 <body>
@@ -834,19 +895,32 @@ html,body{overflow-x:clip;max-width:100%}
           <a href="https://vt.tiktok.com/ZSGYFXsSR/" target="_blank" rel="noopener" class="btn btn-glass">TikTok Shop</a>
         </div>
       </aside>
-      <figure class="hero-frame">
-        <div class="hero-media" id="heroMedia" aria-hidden="true"></div>
-        <span class="vf tl"></span><span class="vf tr"></span><span class="vf bl"></span><span class="vf br"></span>
-        <span class="rec">● TỰ DO · XỨ DỪA</span>
-        <figcaption class="hero-caption" id="heroCap"></figcaption>
-        <div class="hero-dots" id="heroDots"></div>
-        <div class="leaves" id="leaves" aria-hidden="true"></div>
-      </figure>
+      <div class="tv-wrap">
+        <div class="tv-antenna" aria-hidden="true"><span class="ant l"></span><span class="ant r"></span><span class="ant-base"></span></div>
+        <figure class="tv">
+          <div class="tv-screen-bezel">
+            <div class="hero-frame tv-screen">
+              <div class="hero-media" id="heroMedia" aria-hidden="true"></div>
+              <span class="rec">● TỰ DO · XỨ DỪA</span>
+              <figcaption class="hero-caption" id="heroCap"></figcaption>
+              <div class="hero-dots" id="heroDots"></div>
+              <div class="leaves" id="leaves" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="tv-panel" aria-hidden="true">
+            <span class="tv-brand">FUNNY<br>FRUIT</span>
+            <span class="knob big"></span>
+            <span class="knob"></span>
+            <span class="speaker"></span>
+            <span class="tv-led"></span>
+          </div>
+        </figure>
+        <div class="tv-legs" aria-hidden="true"><span></span><span></span></div>
+      </div>
       <aside class="hero-right">
         <h3 class="col-title">Một vòng<br>xứ dừa</h3>
         <p>Mỏ Cày từ lâu đã là trung tâm của xứ dừa Bến Tre. Trên những dòng kênh rợp bóng dừa, ghe xuồng chở trái dừa về các lò kẹo, lò mứt – nghề làm bánh kẹo từ dừa truyền qua nhiều thế hệ.</p>
         <p>Funny Fruit tiếp nối nghề xưa ấy bằng những sản phẩm đóng gói chỉn chu, để vị dừa quê nhà theo chân người con xa xứ.</p>
-        <div class="col-photo" data-img="kd-cf-6-3"></div>
         <div class="hero-stats">
           <div><b>20+</b><span>sản phẩm & hương vị</span></div>
           <div><b>50–60%</b><span>nước cốt dừa trong kẹo</span></div>
