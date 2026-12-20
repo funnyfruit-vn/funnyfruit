@@ -942,6 +942,11 @@ body.xmas .xm-foot{display:block}
 header .menu a.menu-xmas{color:var(--red);font-weight:700}
 body.xmas header .menu a.menu-xmas{display:inline-block}
 @media (max-width:760px){body.xmas header .menu a.menu-xmas{display:block}}
+
+/* live chat */
+.ic-live{background:#2f6b3a;color:#fff;font-size:.8rem}
+.live-dot{width:9px;height:9px;border-radius:50%;background:#bbb;flex:none}
+.live-dot.on{background:#2ecc71;box-shadow:0 0 0 3px rgba(46,204,113,.25)}
 </style>
 </head>
 <body>
@@ -1270,6 +1275,7 @@ body.xmas header .menu a.menu-xmas{display:inline-block}
 </div>
 <div class="fab" id="fab">
   <div class="fab-menu" id="fabMenu" role="menu">
+    <button role="menuitem" type="button" id="fabLive"><i class="ic-live">💬</i><span>Chat trực tuyến</span><b class="live-dot" id="liveDot"></b></button>
     <a role="menuitem" href="https://zalo.me/0799878171" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" width="22" height="22"><rect width="48" height="48" rx="12" fill="#0068ff"/><text x="24" y="30" font-size="14" font-weight="800" text-anchor="middle" fill="#fff" font-family="Arial">Zalo</text></svg><span>Chat Zalo</span></a>
     <a role="menuitem" href="https://m.me/funnyfruitbentre" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="#0084ff" d="M12 2C6.4 2 2 6.1 2 11.7c0 2.9 1.2 5.5 3.2 7.2V22l3-1.6c.9.2 1.8.4 2.8.4 5.6 0 10-4.1 10-9.7S17.6 2 12 2z"/><path fill="#fff" d="m6 14.6 3-4.7 2.3 1.8 3.3-1.8-3 4.7-2.3-1.8z"/></svg><span>Messenger</span></a>
     <a role="menuitem" href="tel:+84799878171"><i class="ic-call"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></i><span>Gọi 0799 878 171</span></a>
@@ -1732,6 +1738,31 @@ const XMAS="auto";
       f.style.left=Math.random()*100+"%"; f.style.fontSize=(8+Math.random()*10)+"px"; f.style.animationDuration=(8+Math.random()*10)+"s"; f.style.animationDelay=(-Math.random()*18)+"s";
       f.style.setProperty("--dx",(Math.random()*60-30)+"px"); f.style.setProperty("--h",(H+40)+"px"); F.appendChild(f);} }
   document.querySelectorAll('a[href="#giang-sinh"]').forEach(a=>a.hidden=false);
+})();
+
+
+/* ===== LIVE CHAT (Tawk.to) =====
+   Dán link widget Tawk.to vào TAWK_SRC, ví dụ: "https://embed.tawk.to/ABC123/1xyz".
+   Để trống thì nút "Chat trực tuyến" sẽ mở Zalo. */
+const TAWK_SRC="https://embed.tawk.to/6b276ae040bcba43bf4c395b/1ka8vj02t";
+(function(){
+  const btn=$("#fabLive"), dot=$("#liveDot"); if(!btn) return;
+  let ready=false;
+  if(TAWK_SRC){
+    window.Tawk_API=window.Tawk_API||{}; window.Tawk_LoadStart=new Date();
+    Tawk_API.onLoad=function(){ ready=true; try{Tawk_API.hideWidget();}catch(e){}
+      try{ dot.classList.toggle("on",Tawk_API.getStatus()==="online"); }catch(e){} };
+    Tawk_API.onStatusChange=function(s){ dot.classList.toggle("on",s==="online"); };
+    Tawk_API.onChatMinimized=function(){ try{Tawk_API.hideWidget();}catch(e){} };
+    const s=document.createElement("script"); s.async=true; s.src=TAWK_SRC; s.charset="UTF-8"; s.setAttribute("crossorigin","*");
+    document.head.appendChild(s);
+  }
+  btn.onclick=()=>{
+    document.getElementById("fab").classList.remove("open");
+    if(TAWK_SRC && ready){ Tawk_API.showWidget(); Tawk_API.maximize(); }
+    else if(TAWK_SRC){ toast("Khung chat đang tải, vui lòng thử lại sau vài giây"); }
+    else { window.open("https://zalo.me/0799878171","_blank","noopener"); }
+  };
 })();
 
 $("#yr").textContent=new Date().getFullYear();
