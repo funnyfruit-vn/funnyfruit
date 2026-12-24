@@ -15,6 +15,15 @@
 
 <meta name="description" content="Funny Fruit – dừa sấy giòn, kẹo dừa, mứt dừa từ Bến Tre. Crispy coconut chips, coconut candy and jam from Ben Tre, Vietnam. Dealers, OEM and export welcome.">
 <meta name="claude:search" content="Trang web dạng trò chơi khám phá cho thương hiệu dừa Funny Fruit ở Bến Tre: bản đồ hòn đảo dừa vẽ tay, lăn chuột một lần là bay tới một địa điểm (vườn dừa, sông Thơm, nhà máy, cửa hàng, khu trải nghiệm, bến cảng, nhà Funny Fruit). Mỗi nơi có phòng khám phá riêng: bổ dừa, chọn 6 hương vị, cửa hàng và combo, video review, mở nắp nghe tiếng giòn, hợp tác B2B, bài viết, giỏ hàng. Linh vật Ông Cụ Dừa đội nón lá dẫn đường.">
+
+<meta name="description" content="Funny Fruit – dừa sấy giòn, kẹo dừa, mứt dừa từ Bến Tre. Crispy coconut chips, coconut candy and jam from Ben Tre, Vietnam. Dealers, OEM and export welcome.">
+<meta name="claude:search" content="Trang web dạng trò chơi khám phá cho thương hiệu dừa Funny Fruit ở Bến Tre: bản đồ hòn đảo dừa vẽ tay, lăn chuột một lần là bay tới một địa điểm (vườn dừa, sông Thơm, nhà máy, cửa hàng, khu trải nghiệm, bến cảng, nhà Funny Fruit). Mỗi nơi có phòng khám phá riêng: bổ dừa, chọn 6 hương vị, cửa hàng và combo, video review, mở nắp nghe tiếng giòn, hợp tác B2B, bài viết, giỏ hàng. Linh vật Ông Cụ Dừa đội nón lá dẫn đường.">
+
+<meta name="description" content="Funny Fruit – dừa sấy giòn, kẹo dừa, mứt dừa từ Bến Tre. Crispy coconut chips, coconut candy and jam from Ben Tre, Vietnam. Dealers, OEM and export welcome.">
+<meta name="claude:search" content="Trang web dạng trò chơi khám phá cho thương hiệu dừa Funny Fruit ở Bến Tre: bản đồ hòn đảo dừa vẽ tay, lăn chuột một lần là bay tới một địa điểm (vườn dừa, sông Thơm, nhà máy, cửa hàng, khu trải nghiệm, bến cảng, nhà Funny Fruit). Mỗi nơi có phòng khám phá riêng: bổ dừa, chọn 6 hương vị, cửa hàng và combo, video review, mở nắp nghe tiếng giòn, hợp tác B2B, bài viết, giỏ hàng. Linh vật Ông Cụ Dừa đội nón lá dẫn đường.">
+
+<meta name="description" content="Funny Fruit – dừa sấy giòn, kẹo dừa, mứt dừa từ Bến Tre. Crispy coconut chips, coconut candy and jam from Ben Tre, Vietnam. Dealers, OEM and export welcome.">
+<meta name="claude:search" content="Trang web dạng trò chơi khám phá cho thương hiệu dừa Funny Fruit ở Bến Tre: bản đồ hòn đảo dừa vẽ tay, lăn chuột một lần là bay tới một địa điểm (vườn dừa, sông Thơm, nhà máy, cửa hàng, khu trải nghiệm, bến cảng, nhà Funny Fruit). Mỗi nơi có phòng khám phá riêng: bổ dừa, chọn 6 hương vị, cửa hàng và combo, video review, mở nắp nghe tiếng giòn, hợp tác B2B, bài viết, giỏ hàng. Linh vật Ông Cụ Dừa đội nón lá dẫn đường.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap&subset=vietnamese" rel="stylesheet">
 <style>
@@ -26,6 +35,30 @@ h1,h2,h3{font-family:var(--serif);line-height:1.1;font-weight:800}
 a{color:inherit}button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---- product image zoom gallery ---- */
+.pim{position:relative;display:block;grid-row:1/5;cursor:zoom-in;border-radius:12px;overflow:hidden}
+.mshop .pc.mini .pim{grid-row:auto}
+.pim img{display:block;transition:transform .35s}
+.pim:hover img{transform:scale(1.06)}
+.pim .gn{position:absolute;right:6px;bottom:6px;background:rgba(20,50,30,.78);color:#fff;font:700 .68rem/1 system-ui;padding:4px 6px;border-radius:8px;font-style:normal;pointer-events:none}
+#zoom{position:fixed;z-index:90;width:min(460px,42vw);background:#fff;border-radius:22px;box-shadow:0 30px 80px rgba(20,15,5,.4);padding:12px;opacity:0;transform:scale(.94);transition:opacity .2s,transform .2s;pointer-events:none}
+#zoom.on{opacity:1;transform:none;pointer-events:auto}
+#zoom .zi{position:relative;aspect-ratio:1/1;border-radius:16px;overflow:hidden;background:#faf6ee}
+#zoom .zi img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .25s}
+#zoom .zb{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.92);box-shadow:0 4px 14px rgba(0,0,0,.2);font-size:1.5rem;line-height:1;color:var(--g2);cursor:pointer}
+#zoom .zb.p{left:10px}#zoom .zb.n{right:10px}#zoom .zb:hover{background:#fff;transform:translateY(-50%) scale(1.08)}
+#zoom .zt{display:flex;gap:6px;margin-top:10px;overflow-x:auto}
+#zoom .zt button{flex:0 0 58px;height:58px;border-radius:10px;border:2px solid transparent;padding:0;overflow:hidden;background:#faf6ee;cursor:pointer}
+#zoom .zt button.on{border-color:var(--g2)}
+#zoom .zt img{width:100%;height:100%;object-fit:cover}
+#zoom .zh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 4px 2px;font-weight:700;color:var(--g2)}
+#zoom .zh small{font-weight:600;color:#6b5a48}
+#zoom .zx{display:none;position:absolute;top:-14px;right:-6px;width:38px;height:38px;border-radius:50%;border:0;background:var(--g2);color:#fff;font-size:1.3rem;cursor:pointer}
+#zoomBg{position:fixed;inset:0;z-index:89;background:rgba(15,25,15,.55);display:none}
+#zoom.lb{left:50%!important;top:50%!important;width:min(92vw,520px);transform:translate(-50%,-50%) scale(.94)}
+#zoom.lb.on{transform:translate(-50%,-50%)}
+#zoom.lb .zx{display:block}
 </style>
 </head>
 <body>
@@ -311,7 +344,13 @@ body.atmap .leaf{opacity:.75}
 @media (max-width:1100px){.shop{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:899px){.fvg{grid-template-columns:1fr;gap:8px}.turn{height:280px;order:-1}.turn img{height:250px}}
 @media (max-width:640px){.shop{grid-template-columns:1fr}}
-.panel.wide{width:min(600px,46vw)}
+@media (min-width:900px){.panel.wide{width:min(980px,66vw);left:24px}.panel.wide .card{max-height:calc(100vh - 110px)}.panel.wide .card>h2{font-size:clamp(1.8rem,2.6vw,2.4rem)}}
+.mshop .pc.mini{grid-template-columns:1fr;padding:10px;row-gap:4px;text-align:left}
+.mshop .pc.mini img{grid-row:auto;width:100%;height:150px;border-radius:14px}
+.mshop .pc.mini b{font-size:.95rem}.mshop .pc.mini small{font-size:.76rem}.mshop .pc.mini .pp{font-size:1.05rem}
+.mshop .pc.mini .ctrl,.mshop .pc .vz{grid-column:1}
+.mshop .pc.mini .qty button{width:34px;height:34px}.mshop .pc.mini .add{min-height:36px;padding:0 14px}
+
 .cats.sm{margin:4px 0 10px;gap:6px}.cats.sm button{min-height:36px;padding:4px 12px;font-size:.78rem}
 .mshop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .pc.mini{grid-template-columns:56px minmax(0,1fr);padding:8px;column-gap:8px;row-gap:2px}
@@ -320,7 +359,8 @@ body.atmap .leaf{opacity:.75}
 .pc.mini .ctrl,.pc .vz{grid-column:1/3}
 .vz{display:flex;flex-wrap:wrap;gap:4px}.vz button{min-height:30px;padding:2px 9px;border-radius:999px;border:1px solid var(--g2);background:none;font-size:.72rem;font-weight:700;cursor:pointer;color:var(--g)}
 .vz button.on{background:var(--g);color:var(--cream)}
-@media (max-width:560px){.mshop{grid-template-columns:1fr}}
+.card .mshop{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+@media (max-width:560px){.card .mshop{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mshop .pc.mini img{height:120px}.mshop .pc.mini{padding:8px}.mshop .pc.mini b{font-size:.84rem}}
 @media (max-width:899px){.panel.wide{width:auto}}
 /* video + asmr */
 .vrow{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px}
@@ -448,7 +488,7 @@ const P=[
 ];
 const byId=id=>P.find(p=>p.id===id);
 [["cb1","Combo Thưởng trà xứ dừa","Kẹo dừa mix 400g + Trà mãng cầu 200g",["kd-mix","mt-tra"],"Tea-time Combo","Coconut candy mix 400g + Soursop tea 200g"],["cb2","Set quà đặc sản xứ dừa","Kẹo dừa mix + Kẹo sáp mè đậu phộng + Trà mãng cầu",["kd-mix","kd-me","mt-tra"],"Coconut Country Gift Set","Candy mix + Sesame-peanut candy + Soursop tea"],["cb3","Set Gian bếp Bến Tre","Củ hủ dừa + Nước màu dừa + Dầu dừa",["nl-cuhu","nl-mau","nl-dau"],"Ben Tre Kitchen Set","Coconut heart + Coconut caramel sauce + Coconut oil"],["cb4","Combo Snack dừa sấy 3 vị","Vị sữa + Nguyên vị không đường + Vani",["ds-sua","ds-nb","ds-vani"],"3-Flavour Coconut Chips Combo","Milk + Original no sugar + Vanilla"]]
- .forEach(([id,n,d,items,ne,ue])=>{const z=items.some(i=>!byId(i).p||byId(i).v);P.push({id,c:"cb",n,ne,ue,img:id,p:z?0:items.reduce((a,i)=>a+byId(i).p,0),u:d,combo:1});});
+ .forEach(([id,n,d,items,ne,ue])=>{const z=items.some(i=>!byId(i).p||byId(i).v);P.push({id,c:"cb",n,ne,ue,img:id,items,p:z?0:items.reduce((a,i)=>a+byId(i).p,0),u:d,combo:1});});
 const CATS=EN?[["all","All"],["cb","Gift combos"],["ds","Coconut chips"],["keo","Coconut candy"],["tra","Jam & tea"],["bep","Kitchen"]]:[["all","Tất cả"],["cb","Combo quà"],["ds","Dừa sấy"],["keo","Kẹo dừa"],["tra","Mứt & trà"],["bep","Gian bếp"]];
 /* Dán link Web App của Google Apps Script vào đây để đơn B2B và đơn hàng tự về Google Sheets + email báo */
 const SHEET_URL="";
@@ -525,7 +565,7 @@ function setMap(c){const cx=vw*.5,cy=c.z<1.05&&!mob?vh/2:(mob?(c.z<1.05?vh*.3:vh
 
 let cur=0,anim=null,shown=-2,maxSeen=0;
 function card(s){const c=$("#card"),pn=$("#panel");if(s===shown)return;const same=false;shown=s;if(!same)c.classList.add("out");if(s<0)return;
-  setTimeout(()=>{if(shown!==s)return;c.innerHTML=`<button class="handle" type="button" aria-expanded="false">${L("Chạm để mở rộng · vuốt ra ngoài để đi tiếp","Tap to expand · swipe outside to move on")}</button>`+(s?`<div class="who"><img src="dao/images/mascot-sm.png" alt=""><span>${S[s].say}</span></div>`:"")+S[s].card();if(!same)c.scrollTop=0;pn.className="panel "+(s===0?"hero-pos":S[s].side+(S[s].wide?" wide":""));c.classList.remove("out");if(S[s].wide)renderMini();c.classList.toggle("exp",false);},same?0:120);}
+  setTimeout(()=>{if(shown!==s)return;c.innerHTML=`<button class="handle" type="button" aria-expanded="false">${L("Chạm để mở rộng · vuốt ra ngoài để đi tiếp","Tap to expand · swipe outside to move on")}</button>`+(s?`<div class="who"><img src="dao/images/mascot-sm.png" alt=""><span>${S[s].say}</span></div>`:"")+S[s].card();if(!same)c.scrollTop=0;pn.className="panel "+(s===0?"hero-pos":S[s].side+(S[s].wide?" wide":""));c.classList.remove("out");if(S[s].wide)renderMini();c.classList.toggle("exp",!!(mob&&s&&S[s].wide));},same?0:120);}
 function hud(s){$("#hudT").textContent=s>0?`${s}/7 · ${S[s].n}`:S[0].n;maxSeen=Math.max(maxSeen,s);$("#hudBar").style.width=maxSeen/7*100+"%";
   $$("#dots button,.hot,#links button").forEach(b=>{const k=+b.dataset.go;b.classList.toggle("on",k===s);if(!b.closest("#links"))b.classList.toggle("done",k<=maxSeen&&k!==s);});
   document.body.classList.toggle("atmap",s===0);
@@ -710,7 +750,9 @@ const pick={},vsel={};let cat="all";
 const priceOf=p=>{if(p.v){const v=p.v[vsel[p.id]||0];return v[1];}return p.p;};
 const keyOf=p=>p.v?p.id+"@"+p.v[vsel[p.id]||0][0]:p.id;
 function getItem(key){const [id,vz]=key.split("@");const p=byId(id);if(!p)return null;if(!vz)return p;const v=p.v.find(x=>x[0]===vz);return v?{...p,id:key,n:p.n+" "+vz,ne:(p.ne||p.n)+" "+vz,p:v[1],u:"Túi "+vz,ue:vz+" pouch"}:null;}
-function shopHTML(list,mini){return list.map(p=>{const pr=priceOf(p),k=p.id;return `<div class="pc ${p.combo?"cb":""} ${mini?"mini":""}">${p.combo?'<span class="tagc">Combo</span>':""}<img src="dao/images/${p.img}.jpg" alt="" loading="lazy"><b>${N(p)}</b>
+const GX={"ds-nb":["ds-nb-2-3","ds-nb-2-4","ds-nb-2-7"],"ds-to":["ds-to-1-1","ds-to-1-2","ds-to-1-3"],"ds-tt":["ds-tt-10-5","ds-tt-10-7","ds-tt-10-9"],"kd-cf":["kd-cf-6-2","kd-cf-6-3"],"kd-kd":["kd-kd-0-0","kd-kd-0-1"],"kd-mix":["kd-mix-7-0","kd-mix-7-1"],"kd-srdp":["kd-srdp-3-0","kd-srdp-3-1"],"kd-srld":["kd-srld-9-0","kd-srld-9-1"],"mt-mut":["mt-mut-8-0","mt-mut-8-2"],"mt-tra":["mut-tea"],"nl-cuhu":["cuhu2","cuhu3","cuhu4"]};
+function gal(p){const a=[p.img,...(GX[p.id]||[]),...(p.items||[]).map(i=>byId(i).img)];return [...new Set(a)];}
+function shopHTML(list,mini){return list.map(p=>{const pr=priceOf(p),k=p.id;return `<div class="pc ${p.combo?"cb":""} ${mini?"mini":""}">${p.combo?'<span class="tagc">Combo</span>':""}<span class="pim" data-gal="${gal(p).join(",")}" data-gn="${N(p).replace(/"/g,"&quot;")}"><img src="dao/images/${p.img}.jpg" alt="${N(p).replace(/"/g,"&quot;")}" loading="lazy">${gal(p).length>1?`<i class="gn">⧉ ${gal(p).length}</i>`:""}</span><b>${N(p)}</b>
   ${p.v?`<div class="vz">${p.v.map((v,i)=>`<button data-vz="${k}" data-vi="${i}" class="${(vsel[k]||0)===i?"on":""}">${v[0]}</button>`).join("")}</div>`:`<small>${U(p)}</small>`}
   <span class="pp" data-pp="${k}">${p.soon?L("Sắp ra mắt","Coming soon"):pr?fmt(pr*(pick[k]||1)):L("Liên hệ","Ask for price")}</span>
   <div class="ctrl">${pr&&!p.soon?`<div class="qty"><button data-q="${k}" data-d="-1" aria-label="${L("Giảm","Less")}">−</button><output data-qo="${k}">${pick[k]||1}</output><button data-q="${k}" data-d="1" aria-label="${L("Tăng","More")}">+</button></div><button class="add" data-add="${k}">${mini?L("Mua","Buy"):L("Thêm vào giỏ","Add to cart")}</button>`:p.soon?`<button class="add" disabled>${L("Sắp có","Soon")}</button>`:`<a class="add" href="${EN?"mailto:info@funnyfruit.com.vn":"https://zalo.me/0799878171"}">${L("Hỏi giá Zalo","Ask us")}</a>`}</div></div>`;}).join("");}
@@ -800,6 +842,29 @@ size();
 const start=S.findIndex(s=>"#"+s.slug===location.hash);
 if(start>0){cur=start;}hud(cur);draw(cur,cur,1);
 }
+</script>
+<div id="zoomBg"></div><div id="zoom" role="dialog" aria-label="Ảnh sản phẩm"><button class="zx" aria-label="Đóng">×</button><div class="zi"><img alt=""><button class="zb p" aria-label="Ảnh trước">‹</button><button class="zb n" aria-label="Ảnh sau">›</button></div><div class="zh"><span></span><small></small></div><div class="zt"></div></div>
+<script>
+(()=>{const Z=document.getElementById("zoom"),BG=document.getElementById("zoomBg"),ZI=Z.querySelector(".zi img"),ZT=Z.querySelector(".zt"),ZN=Z.querySelector(".zh span"),ZC=Z.querySelector(".zh small");
+let list=[],i=0,src=null,hideT=0,showT=0,lb=false;const hov=matchMedia("(hover:hover) and (pointer:fine)").matches;
+function show(k){i=(k+list.length)%list.length;ZI.style.opacity=0;const u="dao/images/"+list[i]+".jpg";const im=new Image();im.onload=im.onerror=()=>{ZI.src=u;ZI.style.opacity=1;};im.src=u;
+  ZT.querySelectorAll("button").forEach((b,j)=>b.classList.toggle("on",j===i));ZC.textContent=(i+1)+" / "+list.length;Z.querySelectorAll(".zb").forEach(b=>b.style.display=list.length>1?"":"none");ZT.style.display=list.length>1?"":"none";}
+function place(el){const r=el.getBoundingClientRect(),w=Z.offsetWidth,h=Z.offsetHeight;let x=r.right+14;if(x+w>innerWidth-10)x=r.left-w-14;if(x<10)x=Math.min(innerWidth-w-10,Math.max(10,r.left));let y=r.top+r.height/2-h/2;y=Math.max(10,Math.min(innerHeight-h-10,y));Z.style.left=x+"px";Z.style.top=y+"px";}
+function open(el,asLb){const g=el.dataset.gal.split(",");src=el;list=g;lb=asLb;ZN.textContent=el.dataset.gn;ZT.innerHTML=g.map((s,j)=>`<button data-j="${j}" aria-label="${j+1}"><img src="dao/images/${s}.jpg" alt="" loading="lazy"></button>`).join("");
+  Z.classList.toggle("lb",lb);BG.style.display=lb?"block":"none";show(0);if(!lb)place(el);Z.classList.add("on");}
+function close(){Z.classList.remove("on");BG.style.display="none";src=null;}
+document.addEventListener("mouseover",e=>{if(!hov||lb&&Z.classList.contains("on"))return;const el=e.target.closest(".pim");if(el){clearTimeout(hideT);if(src!==el){clearTimeout(showT);showT=setTimeout(()=>open(el,false),160);}}else if(e.target.closest("#zoom")){clearTimeout(hideT);}});
+document.addEventListener("mouseout",e=>{if(!hov||lb)return;const to=e.relatedTarget;if(e.target.closest(".pim,#zoom")&&!(to&&to.closest&&(to.closest("#zoom")||to.closest(".pim")===src))){clearTimeout(showT);hideT=setTimeout(close,260);}});
+document.addEventListener("click",e=>{const el=e.target.closest(".pim");if(el){e.preventDefault();e.stopPropagation();open(el,!hov);}},true);
+Z.querySelector(".p").onclick=e=>{e.stopPropagation();show(i-1)};Z.querySelector(".n").onclick=e=>{e.stopPropagation();show(i+1)};
+ZT.onclick=e=>{const b=e.target.closest("[data-j]");if(b)show(+b.dataset.j);};
+ZT.addEventListener("mouseover",e=>{const b=e.target.closest("[data-j]");if(b&&hov)show(+b.dataset.j);});
+Z.querySelector(".zx").onclick=close;BG.onclick=close;
+Z.addEventListener("wheel",e=>{e.preventDefault();e.stopPropagation();if(Math.abs(e.deltaY)>4||Math.abs(e.deltaX)>4){const n=Date.now();if(n-(Z._w||0)>350){Z._w=n;show(i+((e.deltaY||e.deltaX)>0?1:-1));}}},{passive:false});
+let sx=null;Z.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;e.stopPropagation();},{passive:true});Z.addEventListener("touchend",e=>{if(sx==null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)show(i+(d<0?1:-1));sx=null;e.stopPropagation();});
+addEventListener("keydown",e=>{if(!Z.classList.contains("on"))return;if(e.key==="ArrowRight"){show(i+1);e.stopImmediatePropagation();e.preventDefault();}else if(e.key==="ArrowLeft"){show(i-1);e.stopImmediatePropagation();e.preventDefault();}else if(e.key==="Escape")close();},true);
+document.addEventListener("scroll",e=>{if(e.target.closest&&e.target.closest("#zoom"))return;if(!lb&&Z.classList.contains("on"))close();},true);
+})();
 </script>
 </body>
 </html>
